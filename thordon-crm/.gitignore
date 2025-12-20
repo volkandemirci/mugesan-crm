@@ -1,0 +1,11 @@
+# Firebase
+.env
+firebase-config-private.js
+
+# Node
+node_modules/
+package-lock.json
+
+# IDE
+.vscode/
+.idea/
