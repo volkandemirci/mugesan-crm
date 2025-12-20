@@ -1,11 +1,20 @@
 // Firebase Configuration
+import { initializeApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
+
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyB5EHpINbgaIMHf3PZ2-8V7EwW2go8OQjk",
+  authDomain: "mugesan-2ea98.firebaseapp.com",
+  projectId: "mugesan-2ea98",
+  storageBucket: "mugesan-2ea98.firebasestorage.app",
+  messagingSenderId: "240080875172",
+  appId: "1:240080875172:web:1f84296a40320a49810031"
 };
 
-export default firebaseConfig;
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+export { auth, db };
