@@ -1,6 +1,7 @@
 # Firebase
 .env
-firebase-config-private.js
+firebase-debug.log
+.firebase/
 
 # Node
 node_modules/
@@ -9,3 +10,9 @@ package-lock.json
 # IDE
 .vscode/
 .idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
