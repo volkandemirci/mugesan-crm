@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thordon CRM - Mügesan</title>
+    <title>Mugesan Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -12,181 +14,715 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             min-height: 100vh;
+        }
+
+        /* Login Styles */
+        .login-wrapper {
             display: flex;
             justify-content: center;
             align-items: center;
+            min-height: 100vh;
+            padding: 20px;
         }
 
         .login-container {
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
             width: 100%;
-            max-width: 400px;
+            max-width: 420px;
+            backdrop-filter: blur(10px);
         }
 
         .logo-container {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 40px;
         }
 
         .logo-container h1 {
-            color: #333;
-            font-size: 28px;
-            margin-bottom: 5px;
+            color: #1a1a2e;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
         }
 
         .logo-container p {
             color: #666;
             font-size: 14px;
+            font-weight: 400;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
             color: #333;
             font-weight: 500;
+            font-size: 14px;
         }
 
         .form-group input {
             width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
-            font-size: 14px;
-            transition: border-color 0.3s;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #fafafa;
         }
 
         .form-group input:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: #0f3460;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(15, 52, 96, 0.1);
         }
 
-        .btn {
+        .btn-login {
             width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 14px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 10px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: all 0.3s ease;
         }
 
-        .btn:hover {
+        .btn-login:hover {
             transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(15, 52, 96, 0.3);
         }
 
-        .btn:disabled {
+        .btn-login:disabled {
             opacity: 0.6;
             cursor: not-allowed;
+            transform: none;
         }
 
         .error-message {
-            background: #fee;
-            color: #c33;
-            padding: 10px;
-            border-radius: 5px;
-            margin-bottom: 15px;
+            background: #fff0f0;
+            color: #dc3545;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
             display: none;
+            font-size: 14px;
+            border: 1px solid #ffcdd2;
         }
 
         .error-message.show {
             display: block;
         }
 
+        /* Platform Styles */
         #app-container {
             display: none;
-            width: 100%;
             min-height: 100vh;
-            background: #f5f5f5;
+            background: #f0f2f5;
         }
 
         .navbar {
-            background: white;
-            padding: 15px 30px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 0 30px;
+            height: 70px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        .navbar h2 {
-            color: #333;
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .navbar-brand i {
+            font-size: 28px;
+            color: #4fc3f7;
+        }
+
+        .navbar-brand h2 {
+            color: white;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-brand span {
+            color: #4fc3f7;
+            font-weight: 300;
+        }
+
+        .navbar-user {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        .user-info i {
+            font-size: 18px;
+            color: #4fc3f7;
         }
 
         .logout-btn {
-            padding: 8px 20px;
-            background: #dc3545;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
             color: white;
-            border: none;
-            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
             cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .content {
-            padding: 30px;
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
         }
 
+        /* Main Content */
+        .main-content {
+            padding: 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .welcome-section {
+            margin-bottom: 40px;
+        }
+
+        .welcome-section h1 {
+            font-size: 32px;
+            color: #1a1a2e;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* Category Sections */
+        .category-section {
+            margin-bottom: 40px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .category-header i {
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .category-header h2 {
+            font-size: 20px;
+            color: #1a1a2e;
+            font-weight: 600;
+        }
+
+        /* Program Cards Grid */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--card-color-1), var(--card-color-2));
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .program-card.disabled {
+            opacity: 0.85;
+        }
+
+        .program-card.disabled:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: white;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .card-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-coming-soon {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .status-active {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        /* Category Colors */
+        .thordon { --card-color-1: #0288d1; --card-color-2: #26c6da; }
+        .thordon .card-icon { background: linear-gradient(135deg, #0288d1, #26c6da); }
+        .thordon .category-header i { background: linear-gradient(135deg, #0288d1, #26c6da); color: white; }
+
+        .chockfast { --card-color-1: #7b1fa2; --card-color-2: #e040fb; }
+        .chockfast .card-icon { background: linear-gradient(135deg, #7b1fa2, #e040fb); }
+        .chockfast .category-header i { background: linear-gradient(135deg, #7b1fa2, #e040fb); color: white; }
+
+        .operations { --card-color-1: #00796b; --card-color-2: #4db6ac; }
+        .operations .card-icon { background: linear-gradient(135deg, #00796b, #4db6ac); }
+        .operations .category-header i { background: linear-gradient(135deg, #00796b, #4db6ac); color: white; }
+
+        .documents { --card-color-1: #c62828; --card-color-2: #ff5252; }
+        .documents .card-icon { background: linear-gradient(135deg, #c62828, #ff5252); }
+        .documents .category-header i { background: linear-gradient(135deg, #c62828, #ff5252); color: white; }
+
+        .finance { --card-color-1: #f57c00; --card-color-2: #ffb74d; }
+        .finance .card-icon { background: linear-gradient(135deg, #f57c00, #ffb74d); }
+        .finance .category-header i { background: linear-gradient(135deg, #f57c00, #ffb74d); color: white; }
+
+        /* Loading */
         .loading {
-            text-align: center;
-            padding: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
             color: white;
             font-size: 18px;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-top-color: #4fc3f7;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1a1a2e;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-size: 13px;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 0 15px;
+            }
+
+            .navbar-brand h2 {
+                font-size: 18px;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .welcome-section h1 {
+                font-size: 24px;
+            }
         }
     </style>
 </head>
 <body>
-    <div id="loading" class="loading">Yükleniyor...</div>
-
-    <!-- Login Form -->
-    <div id="login-container" class="login-container" style="display: none;">
-        <div class="logo-container">
-            <h1>THORDON CRM</h1>
-            <p>Mügesan Mühendislik</p>
-        </div>
-
-        <div id="error-message" class="error-message"></div>
-
-        <form id="login-form">
-            <div class="form-group">
-                <label for="email">E-posta</label>
-                <input type="email" id="email" required placeholder="ornek@mugesan.com">
-            </div>
-
-            <div class="form-group">
-                <label for="password">Şifre</label>
-                <input type="password" id="password" required placeholder="••••••••">
-            </div>
-
-            <button type="submit" class="btn" id="login-btn">Giriş Yap</button>
-        </form>
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <span>Platform Yukleniyor...</span>
     </div>
 
-    <!-- Main App -->
+    <!-- Login Form -->
+    <div id="login-wrapper" class="login-wrapper" style="display: none;">
+        <div class="login-container">
+            <div class="logo-container">
+                <h1>MUGESAN PLATFORM</h1>
+                <p>Mugesan Muhendislik Yonetim Sistemi</p>
+            </div>
+
+            <div id="error-message" class="error-message"></div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">E-posta</label>
+                    <input type="email" id="email" required placeholder="ornek@mugesan.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Sifre</label>
+                    <input type="password" id="password" required placeholder="********">
+                </div>
+
+                <button type="submit" class="btn-login" id="login-btn">
+                    Giris Yap
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Platform -->
     <div id="app-container">
         <nav class="navbar">
-            <h2>Thordon CRM</h2>
-            <div>
-                <span id="user-email" style="margin-right: 20px; color: #666;"></span>
-                <button class="logout-btn" id="logout-btn">Çıkış Yap</button>
+            <div class="navbar-brand">
+                <i class="fas fa-cubes"></i>
+                <h2>MUGESAN <span>Platform</span></h2>
+            </div>
+            <div class="navbar-user">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="user-email"></span>
+                </div>
+                <button class="logout-btn" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Cikis Yap
+                </button>
             </div>
         </nav>
 
-        <div class="content">
-            <h1>Hoş Geldiniz!</h1>
-            <p>Sistem modülleri hazırlanıyor...</p>
+        <div class="main-content">
+            <div class="welcome-section">
+                <h1>Hos Geldiniz!</h1>
+                <p>Asagidaki programlardan birini secin. Yakin zamanda aktif edilecektir.</p>
+            </div>
+
+            <!-- Thordon Programs -->
+            <div class="category-section thordon">
+                <div class="category-header">
+                    <i class="fas fa-cogs"></i>
+                    <h2>Thordon Programlari</h2>
+                </div>
+                <div class="programs-grid">
+                    <div class="program-card thordon disabled" data-program="thordon-kesim">
+                        <div class="card-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h3 class="card-title">Thordon Kesim ve Malzeme Secim Programi</h3>
+                        <p class="card-description">Thordon urunleri icin kesim hesaplamalari ve uygun malzeme secimi yapmanizi saglar.</p>
+                        <span class="card-status status-coming-soon">
+                            <i class="fas fa-clock"></i>
+                            Yakin Zamanda
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chockfast Programs -->
+            <div class="category-section chockfast">
+                <div class="category-header">
+                    <i class="fas fa-flask"></i>
+                    <h2>Chockfast Programlari</h2>
+                </div>
+                <div class="programs-grid">
+                    <div class="program-card chockfast disabled" data-program="chockfast-stok">
+                        <div class="card-icon">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <h3 class="card-title">Chockfast Musteriler Stok Takibi ve Is Bitis Programi</h3>
+                        <p class="card-description">Musteri bazli stok takibi ve is tamamlanma durumlarini izleyin.</p>
+                        <span class="card-status status-coming-soon">
+                            <i class="fas fa-clock"></i>
+                            Yakin Zamanda
+                        </span>
+                    </div>
+
+                    <div class="program-card chockfast disabled" data-program="chockfast-sertlik">
+                        <div class="card-icon">
+                            <i class="fas fa-file-medical-alt"></i>
+                        </div>
+                        <h3 class="card-title">Chockfast Sertlik Raporu Hazirlama Programi</h3>
+                        <p class="card-description">Chockfast urunleri icin sertlik test raporlari olusturun.</p>
+                        <span class="card-status status-coming-soon">
+                            <i class="fas fa-clock"></i>
+                            Yakin Zamanda
+                        </span>
+                    </div>
+
+                    <div class="program-card chockfast disabled" data-program="chockfast-idcard">
+                        <div class="card-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <h3 class="card-title">Chockfast ID Card Uretim Programi</h3>
+                        <p class="card-description">Chockfast urunleri icin kimlik karti ve etiket uretimi yapin.</p>
+                        <span class="card-status status-coming-soon">
+                            <i class="fas fa-clock"></i>
+                            Yakin Zamanda
+                        </span>
+                    </div>
+
+                    <div class="program-card chockfast disabled" data-program="chockfast-torque">
+                        <div class="card-icon">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <h3 class="card-title">Chockfast Bolt Torque Calculation Program</h3>
+                        <p class="card-description">Civata tork hesaplamalarini otomatik olarak yapin.</p>
+                        <span class="card-status status-coming-soon">
+                            <i class="fas fa-clock"></i>
+                            Yakin Zamanda
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operations Programs -->
+            <div class="category-section operations">
+                <div class="category-header">
+                    <i class="fas fa-industry"></i>
+                    <h2>Operasyon ve Is Takip</h2>
+                </div>
+                <div class="programs-grid">
+                    <div class="program-card operations disabled" data-program="atolye-is">
+                        <div class="card-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3 class="card-title">Atolye Is Programi</h3>
+                        <p class="card-description">Atolye islerini planlama ve takip etme sistemi.</p>
+                        <span class="card-status status-coming-soon">
+                            <i class="fas fa-clock"></i>
+                            Yakin Zamanda
+                        </span>
+                    </div>
+
+                    <div class="program-card operations disabled" data-program="mugesan-is-takip">
+                        <div class="card-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h3 class="card-title">Mugesan Is Takip Programi</h3>
+                        <p class="card-description">Tum Mugesan islerinin merkezi takip sistemi.</p>
+                        <span class="card-status status-coming-soon">
+                            <i class="fas fa-clock"></i>
+                            Yakin Zamanda
+                        </span>
+                    </div>
+
+                    <div class="program-card operations disabled" data-program="servis-rapor">
+                        <div class="card-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h3 class="card-title">Servis Raporu Takibi Programi</h3>
+                        <p class="card-description">Saha servis raporlarini kaydedin ve takip edin.</p>
+                        <span class="card-status status-coming-soon">
+                            <i class="fas fa-clock"></i>
+                            Yakin Zamanda
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document Programs -->
+            <div class="category-section documents">
+                <div class="category-header">
+                    <i class="fas fa-file-alt"></i>
+                    <h2>Dokuman ve Rapor</h2>
+                </div>
+                <div class="programs-grid">
+                    <div class="program-card documents disabled" data-program="commercial-invoice">
+                        <div class="card-icon">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <h3 class="card-title">Commercial Invoice & Packing List Hazirlama Programi</h3>
+                        <p class="card-description">Ihracat dokumanlari ve paketleme listeleri olusturun.</p>
+                        <span class="card-status status-coming-soon">
+                            <i class="fas fa-clock"></i>
+                            Yakin Zamanda
+                        </span>
+                    </div>
+
+                    <div class="program-card documents disabled" data-program="sertlik-rapor">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3 class="card-title">Sertlik Raporu Olusturma Programi</h3>
+                        <p class="card-description">Genel sertlik test raporlari olusturun ve arsivleyin.</p>
+                        <span class="card-status status-coming-soon">
+                            <i class="fas fa-clock"></i>
+                            Yakin Zamanda
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Finance Programs -->
+            <div class="category-section finance">
+                <div class="category-header">
+                    <i class="fas fa-coins"></i>
+                    <h2>Finans ve Siparis</h2>
+                </div>
+                <div class="programs-grid">
+                    <div class="program-card finance disabled" data-program="chris-marine">
+                        <div class="card-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3 class="card-title">Chris Marine Odeme, Komisyon Takip Programi</h3>
+                        <p class="card-description">Chris Marine odeme ve komisyon islemlerini takip edin.</p>
+                        <span class="card-status status-coming-soon">
+                            <i class="fas fa-clock"></i>
+                            Yakin Zamanda
+                        </span>
+                    </div>
+
+                    <div class="program-card finance disabled" data-program="siparis-portal">
+                        <div class="card-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3 class="card-title">Siparis Portali & PO Olusturma Araci</h3>
+                        <p class="card-description">Siparis girisi ve satin alma emirleri olusturun.</p>
+                        <span class="card-status status-coming-soon">
+                            <i class="fas fa-clock"></i>
+                            Yakin Zamanda
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>&copy; 2025 Mugesan Muhendislik. Tum haklar saklidir.</p>
+            </div>
         </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-info-circle"></i>
+        <span id="toast-message">Bu modul yakin zamanda aktif edilecektir.</span>
     </div>
 
     <script type="module">
@@ -198,25 +734,34 @@
         } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
 
         const loading = document.getElementById('loading');
-        const loginContainer = document.getElementById('login-container');
+        const loginWrapper = document.getElementById('login-wrapper');
         const appContainer = document.getElementById('app-container');
         const loginForm = document.getElementById('login-form');
         const errorMessage = document.getElementById('error-message');
         const logoutBtn = document.getElementById('logout-btn');
         const userEmailSpan = document.getElementById('user-email');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        // Show toast notification
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
 
         // Auth state listener
         onAuthStateChanged(auth, (user) => {
             loading.style.display = 'none';
 
             if (user) {
-                // User logged in
-                loginContainer.style.display = 'none';
+                loginWrapper.style.display = 'none';
                 appContainer.style.display = 'block';
                 userEmailSpan.textContent = user.email;
             } else {
-                // User logged out
-                loginContainer.style.display = 'block';
+                loginWrapper.style.display = 'flex';
                 appContainer.style.display = 'none';
             }
         });
@@ -230,17 +775,17 @@
             const loginBtn = document.getElementById('login-btn');
 
             loginBtn.disabled = true;
-            loginBtn.textContent = 'Giriş yapılıyor...';
+            loginBtn.textContent = 'Giris yapiliyor...';
             errorMessage.classList.remove('show');
 
             try {
                 await signInWithEmailAndPassword(auth, email, password);
             } catch (error) {
                 console.error('Login error:', error);
-                errorMessage.textContent = 'Giriş başarısız! E-posta veya şifre hatalı.';
+                errorMessage.textContent = 'Giris basarisiz! E-posta veya sifre hatali.';
                 errorMessage.classList.add('show');
                 loginBtn.disabled = false;
-                loginBtn.textContent = 'Giriş Yap';
+                loginBtn.textContent = 'Giris Yap';
             }
         });
 
@@ -251,6 +796,21 @@
             } catch (error) {
                 console.error('Logout error:', error);
             }
+        });
+
+        // Program card click handlers
+        document.querySelectorAll('.program-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const programId = card.dataset.program;
+                const programTitle = card.querySelector('.card-title').textContent;
+
+                if (card.classList.contains('disabled')) {
+                    showToast(`"${programTitle}" yakin zamanda aktif edilecektir.`);
+                } else {
+                    // Future: Navigate to the program
+                    // window.location.href = `/programs/${programId}.html`;
+                }
+            });
         });
     </script>
 </body>
